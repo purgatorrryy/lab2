@@ -1,0 +1,9 @@
+SELECT ct.code_type_corr,
+       ct.name_type_corr,
+       ROUND(AVG(s.length), 2) AS avg_length,
+       ROUND(AVG(s.width), 2)  AS avg_width,
+       ROUND(AVG(s.height), 2) AS avg_height
+FROM shipments s
+JOIN correspondence_types ct ON s.variety_code = ct.code_type_corr
+GROUP BY ct.code_type_corr, ct.name_type_corr
+HAVING ROUND(AVG(s.length) * AVG(s.height), 2) = ROUND(AVG(s.width) * AVG(s.width), 2);
