@@ -1,0 +1,21 @@
+CREATE TABLE envelope_shipments AS
+SELECT 
+    s.track_number,
+    s.weight,
+    s.length,
+    s.width,
+    s.height,
+    ct.code_type_corr,
+    ct.name_type_corr,
+    ct.package,
+    ct.min_weight,
+    ct.max_weight,
+    ct.min_length,
+    ct.min_width,
+    ct.min_height,
+    ct.max_length,
+    ct.max_width,
+    ct.max_height
+FROM shipments s
+JOIN correspondence_types ct ON s.variety_code = ct.code_type_corr
+WHERE ct.package ILIKE 'конверт';
