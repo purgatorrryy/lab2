@@ -1,0 +1,4 @@
+SELECT s.track_number
+FROM shipments s
+JOIN correspondence_types ct ON s.variety_code = ct.code_type_corr
+WHERE ct.package ILIKE 'конверт';
