@@ -1,0 +1,5 @@
+SELECT COUNT(DISTINCT package) AS distinct_packages_count
+FROM correspondence_types
+WHERE name_type_corr ILIKE '%конверт%'
+   OR name_type_corr ILIKE '%бандерол%'
+   OR name_type_corr ILIKE '%посылк%';
